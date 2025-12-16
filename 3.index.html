@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Araba Markaları</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #FFDEE9, #B5FFFC);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 400px;
+        }
+        input[type="text"] {
+            padding: 10px;
+            width: 80%;
+            margin-bottom: 15px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #3e8e41;
+        }
+        h3 {
+            margin-top: 20px;
+            color: #333;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+        li {
+            background-color: #f1f1f1;
+            margin: 5px 0;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+        .divider {
+            margin: 15px 0;
+            border-bottom: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Araba Markaları</h2>
+    <input type="text" id="brandInput" placeholder="Araba markası girin">
+    <br>
+    <button onclick="addBrand()">Ekle</button>
+    <h3>Girilen Arabalar:</h3>
+    <ul id="allBrands"></ul>
+
+    <div class="divider"></div>
+
+    <h3>İçinde 'a' Harfi Olanlar:</h3>
+    <ul id="brandsWithA"></ul>
+</div>
+
+<script>
+    let brands = [];
+
+    function addBrand() {
+        const input = document.getElementById('brandInput');
+        const value = input.value.trim();
+
+        if(value === '') {
+            alert("Lütfen bir araba markası girin!");
+            return;
+        }
+
+        if(brands.length >= 10) {
+            alert("Zaten 10 araba markası girdiniz!");
+            input.value = '';
+            return;
+        }
+
+        brands.push(value);
+        input.value = '';
+        input.focus();
+        updateLists();
+    }
+
+    function updateLists() {
+        const allList = document.getElementById('allBrands');
+        const aList = document.getElementById('brandsWithA');
+
+        // Tüm arabalar
+        allList.innerHTML = '';
+        brands.forEach(brand => {
+            const li = document.createElement('li');
+            li.textContent = brand;
+            allList.appendChild(li);
+        });
+
+        // İçinde 'a' harfi olan arabalar
+        aList.innerHTML = '';
+        brands.filter(brand => brand.toLowerCase().includes('a')).forEach(brand => {
+            const li = document.createElement('li');
+            li.textContent = brand;
+            aList.appendChild(li);
+        });
+    }
+</script>
+
+</body>
+</html>
